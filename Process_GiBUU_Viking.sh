@@ -46,7 +46,7 @@ Base_Job_Card_Filename="$(basename "$Base_Job_Card_ABS_Path")"
 Base_Job_Card_Basename="${Base_Job_Card_Filename%.job}" # Strip .job from end of filename
 
 # Directory to store generated Slurm submission scripts and Slurm logs
-Slurm_Script_Dir="/mnt/longship/projects/pet-hadron-2019/${USER}/GiBUU_Output/Slurm_Job_Cards"
+Slurm_Script_Dir="/mnt/scratch/projects/pet-hadron-2019/${USER}/GiBUU_Output/Slurm_Job_Cards"
 mkdir -p "${Slurm_Script_Dir}"
 Current_Date="$(date +%d_%m_%Y)"
 
@@ -76,14 +76,18 @@ for ((Job_Idx=0; Job_Idx<Num_Jobs; Job_Idx++)); do
 #SBATCH --output=${Slurm_Script_Dir}/${Job_Name}_%j.out
 #SBATCH --error=${Slurm_Script_Dir}/${Job_Name}_%j.err
 
-# Abort if any command fails
-set -e
+# Ensure module command and USER variable are initialized on compute nodes
+source /etc/profile
+export USER="\$(whoami)"
 
 # purge any existing modules
 module purge
 
 # Load modules
 module load ROOT/6.32.20-foss-2023b
+
+# Abort if any command fails
+set -e
 
 # Run the worker script with the 3 arguments: <job_card> <num_runs> <offset>
 /mnt/longship/projects/pet-hadron-2019/RunGiBUU_Viking.sh "${Base_Job_Card_ABS_Path}" "${Job_Runs}" "${Offset}"

@@ -38,13 +38,13 @@ Base_Job_Card_Basename="${Base_Job_Card_Filename%.job}" # Strip .job from end of
 # Get GiBUU install directory on Viking
 GiBUU_Dir="/mnt/longship/projects/pet-hadron-2019/sjdkay/GiBUU/release/testRun"
 
-echo "Running ${Num_Runs} versions of ${Base_Job_Card_Filename}. Output will be stored in individual directories for each file under /mnt/longship/projects/pet-hadron-2019/${USER}/GiBUU_Output/"
+echo "Running ${Num_Runs} versions of ${Base_Job_Card_Filename}. Output will be stored in individual directories for each file under /mnt/scratch/projects/pet-hadron-2019/${USER}/GiBUU_Output/"
 
 for (( RunIndex=1; RunIndex<=Num_Runs; RunIndex++ )); do
     #Output_Dir="${GiBUU_Dir}/Output/${Base_Job_Card_Basename}_${RunIndex}"
     Effective_RunIndex=$((RunIndex + Offset)) # Add in the offset
     # Make the output directory as needed
-    Output_Dir="/mnt/longship/projects/pet-hadron-2019/${USER}/GiBUU_Output/${Base_Job_Card_Basename}_${Effective_RunIndex}"
+    Output_Dir="/mnt/scratch/projects/pet-hadron-2019/${USER}/GiBUU_Output/${Base_Job_Card_Basename}_${Effective_RunIndex}"
     mkdir -p "${Output_Dir}"
     cd "${Output_Dir}"
     sleep 1
